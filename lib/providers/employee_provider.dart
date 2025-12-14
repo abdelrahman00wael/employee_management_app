@@ -19,7 +19,6 @@ class EmployeeProvider extends ChangeNotifier {
     _box = Hive.box<Employee>('employees');
     loadEmployees();
 
-    // Add initial data if box is empty
     if (_employees.isEmpty) {
       await _addInitialData();
     }
@@ -27,34 +26,6 @@ class EmployeeProvider extends ChangeNotifier {
 
   Future<void> _addInitialData() async {
     final initialEmployees = [
-      Employee(
-        id: '1',
-        name: 'Ahmed Mohamed',
-        position: 'Software Engineer',
-        age: 28,
-        email: 'ahmed.mohamed@gmail.com',
-      ),
-      Employee(
-        id: '2',
-        name: 'Fatima Ali',
-        position: 'Product Manager',
-        age: 32,
-        email: 'fatima.ali@gmail.com',
-      ),
-      Employee(
-        id: '3',
-        name: 'Omar Hassan',
-        position: 'UI/UX Designer',
-        age: 26,
-        email: 'omar.hassan@gmail.com',
-      ),
-      Employee(
-        id: '4',
-        name: 'Mona Salah',
-        position: 'HR Manager',
-        age: 35,
-        email: 'mona.salah@gmail.com',
-      ),
       Employee(
         id: '5',
         name: 'Karim Ibrahim',

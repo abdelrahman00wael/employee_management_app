@@ -49,7 +49,10 @@ class EmployeeDetailsScreen extends StatelessWidget {
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color.fromARGB(255, 37, 0, 250),
-                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 40,
+                    vertical: 12,
+                  ),
                 ),
                 onPressed: () {
                   Navigator.push(
@@ -59,7 +62,10 @@ class EmployeeDetailsScreen extends StatelessWidget {
                     ),
                   );
                 },
-                child: const Text('Edit', style: TextStyle(color: Colors.white, fontSize: 16)),
+                child: const Text(
+                  'Edit',
+                  style: TextStyle(color: Colors.white, fontSize: 16),
+                ),
               ),
             ),
           ],

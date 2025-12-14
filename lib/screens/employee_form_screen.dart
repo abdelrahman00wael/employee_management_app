@@ -88,10 +88,8 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
             padding: const EdgeInsets.all(16.0),
             constraints: const BoxConstraints(maxWidth: 600),
             decoration: BoxDecoration(
-              // تم تغيير لون الخلفية من الأخضر الفاتح إلى الأزرق الفاتح جداً
               color: const Color.fromARGB(255, 235, 240, 255),
               borderRadius: BorderRadius.circular(12),
-              // تم تغيير لون الإطار ليطابق لون الـ AppBar
               border: Border.all(color: const Color.fromARGB(255, 37, 0, 250)),
             ),
             child: Form(
@@ -103,7 +101,10 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
                     TextFormField(
                       controller: _nameController,
                       decoration: const InputDecoration(
-                        icon: Icon(Icons.person, color: Color.fromARGB(255, 37, 0, 250)),
+                        icon: Icon(
+                          Icons.person,
+                          color: Color.fromARGB(255, 37, 0, 250),
+                        ),
                         labelText: 'Name',
                         filled: true,
                         fillColor: Colors.white,
@@ -116,7 +117,10 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
                     TextFormField(
                       controller: _positionController,
                       decoration: const InputDecoration(
-                        icon: Icon(Icons.work, color: Color.fromARGB(255, 37, 0, 250)),
+                        icon: Icon(
+                          Icons.work,
+                          color: Color.fromARGB(255, 37, 0, 250),
+                        ),
                         labelText: 'Position',
                         filled: true,
                         fillColor: Colors.white,
@@ -129,36 +133,52 @@ class _EmployeeFormScreenState extends State<EmployeeFormScreen> {
                     TextFormField(
                       controller: _ageController,
                       decoration: const InputDecoration(
-                        icon: Icon(Icons.cake, color: Color.fromARGB(255, 37, 0, 250)),
+                        icon: Icon(
+                          Icons.cake,
+                          color: Color.fromARGB(255, 37, 0, 250),
+                        ),
                         labelText: 'Age',
                         filled: true,
                         fillColor: Colors.white,
                       ),
                       keyboardType: TextInputType.number,
-                      validator: (v) =>
-                          (v == null || v.trim().isEmpty) ? 'Enter age' : null,
+                      validator: (v) {
+                        if (v == null || v.trim().isEmpty) return 'Enter age';
+                        final age = int.tryParse(v.trim());
+                        if (age == null) return 'Age must be a number';
+                        return null;
+                      },
                     ),
                     const SizedBox(height: 12),
                     TextFormField(
                       controller: _emailController,
                       decoration: const InputDecoration(
-                        icon: Icon(Icons.email, color: Color.fromARGB(255, 37, 0, 250)),
+                        icon: Icon(
+                          Icons.email,
+                          color: Color.fromARGB(255, 37, 0, 250),
+                        ),
                         labelText: 'Email',
                         filled: true,
                         fillColor: Colors.white,
                       ),
                       keyboardType: TextInputType.emailAddress,
-                      validator: (v) => (v == null || v.trim().isEmpty)
-                          ? 'Enter email'
-                          : null,
+                      validator: (v) {
+                        if (v == null || v.trim().isEmpty) return 'Enter email';
+                        if (!v.trim().endsWith('@gmail.com')) {
+                          return 'Email must end with @gmail.com';
+                        }
+                        return null;
+                      },
                     ),
                     const SizedBox(height: 20),
                     ElevatedButton(
                       onPressed: _save,
                       style: ElevatedButton.styleFrom(
-                        // تم توحيد لون الزر مع الثيم العام
                         backgroundColor: const Color.fromARGB(255, 37, 0, 250),
-                        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 32,
+                          vertical: 12,
+                        ),
                       ),
                       child: Text(
                         isEditing ? 'Update' : 'Add',

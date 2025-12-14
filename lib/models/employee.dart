@@ -14,8 +14,6 @@ class Employee {
     required this.age,
     required this.email,
   });
-
-  // لتسهيل نسخ الكائن مع تغييرات محتملة
   Employee copyWith({
     String? id,
     String? name,

@@ -36,11 +36,13 @@ class EmployeeListScreen extends StatelessWidget {
             itemBuilder: (context, index) {
               final e = employees[index];
               return Card(
-                // تم تعديل اللون هنا ليكون أبيض نظيف بدلاً من الأزرق الفاتح جداً لراحة العين
                 color: Colors.white,
-                elevation: 3, 
+                elevation: 3,
                 child: ListTile(
-                  title: Text(e.name, style: const TextStyle(fontWeight: FontWeight.bold)),
+                  title: Text(
+                    e.name,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
                   subtitle: Text(e.position),
                   onTap: () {
                     Navigator.push(
@@ -54,7 +56,10 @@ class EmployeeListScreen extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       IconButton(
-                        icon: const Icon(Icons.edit, color: Color.fromARGB(255, 37, 0, 250)),
+                        icon: const Icon(
+                          Icons.edit,
+                          color: Color.fromARGB(255, 37, 0, 250),
+                        ),
                         onPressed: () {
                           Navigator.push(
                             context,
